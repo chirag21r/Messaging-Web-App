@@ -1,0 +1,358 @@
+{
+  "info": {
+    "name": "Branch Messaging API",
+    "description": "Postman collection for Branch Messaging Web App API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Get All Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages"],
+              "query": [
+                {"key": "page", "value": "0"},
+                {"key": "size", "value": "20"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Urgent Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/urgent?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages", "urgent"],
+              "query": [
+                {"key": "page", "value": "0"},
+                {"key": "size", "value": "20"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Unread Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/unread?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages", "unread"],
+              "query": [
+                {"key": "page", "value": "0"},
+                {"key": "size", "value": "20"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/search?query=loan&page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages", "search"],
+              "query": [
+                {"key": "query", "value": "loan"},
+                {"key": "page", "value": "0"},
+                {"key": "size", "value": "20"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Message by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Messages by User ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/user/208",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages", "user", "208"]
+            }
+          }
+        },
+        {
+          "name": "Create Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 9999,\n  \"messageBody\": \"When will my loan be disbursed? I need it urgently.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/messages",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages"]
+            }
+          }
+        },
+        {
+          "name": "Respond to Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"response\": \"Thank you for your inquiry. Your loan will be disbursed within 24-48 hours after approval.\",\n  \"agentName\": \"Agent John\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/1/respond",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages", "1", "respond"]
+            }
+          }
+        },
+        {
+          "name": "Mark Message as Read",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/1/read",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages", "1", "read"]
+            }
+          }
+        },
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages", "stats"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Canned Messages",
+      "item": [
+        {
+          "name": "Get All Canned Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/canned-messages",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "canned-messages"]
+            }
+          }
+        },
+        {
+          "name": "Get Canned Messages by Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/canned-messages/category/Loan Status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "canned-messages", "category", "Loan Status"]
+            }
+          }
+        },
+        {
+          "name": "Create Canned Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Payment Confirmation\",\n  \"content\": \"Thank you for your payment. Your account has been updated.\",\n  \"category\": \"Payment\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/canned-messages",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "canned-messages"]
+            }
+          }
+        },
+        {
+          "name": "Update Canned Message",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Title\",\n  \"content\": \"Updated content\",\n  \"category\": \"Payment\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/canned-messages/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "canned-messages", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Canned Message",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/canned-messages/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "canned-messages", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/customers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers"]
+            }
+          }
+        },
+        {
+          "name": "Get Customer by User ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/208",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "208"]
+            }
+          }
+        },
+        {
+          "name": "Update Customer Info",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"+1234567890\",\n  \"email\": \"customer@example.com\",\n  \"externalProfile\": \"Premium customer since 2020\",\n  \"internalInfo\": \"VIP status\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/208",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "208"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Import",
+      "item": [
+        {
+          "name": "Import CSV from Path",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"path\": \"/home/chirag/Desktop/projects/branch/GeneralistRails_Project_MessageData.csv\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/import/csv/path",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "import", "csv", "path"]
+            }
+          }
+        },
+        {
+          "name": "Import CSV from File Upload",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/import/csv",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "import", "csv"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
+
