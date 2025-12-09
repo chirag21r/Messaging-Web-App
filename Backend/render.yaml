@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: branch-messaging-backend
+    env: java
+    buildCommand: mvn clean install -DskipTests
+    startCommand: java -jar target/messaging-app-1.0.0.jar
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: PORT
+        value: 8080
+      - key: JAVA_VERSION
+        value: 17
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
+
